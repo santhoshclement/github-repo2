@@ -1,1 +1,358 @@
-<h1>Hello from Azure DevOps CI/CD</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Azure DevOps Learning Lab Setup</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f7fb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #0078d4;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            color: #0078d4;
+        }
+
+        pre {
+            background: #1e1e1e;
+            color: #dcdcdc;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        a {
+            color: #0078d4;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #0078d4;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .architecture {
+            background: #eef6ff;
+            padding: 15px;
+            border-left: 5px solid #0078d4;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Azure DevOps Personal Learning Lab</h1>
+    <p>Simple Beginner-Friendly Setup Guide</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>What You’ll Build</h2>
+
+        <ul>
+            <li>Azure DevOps Organization</li>
+            <li>Git Repository</li>
+            <li>CI/CD Pipeline</li>
+            <li>Azure Resource Group</li>
+            <li>Azure Web App Deployment</li>
+            <li>Service Connection</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Recommended Lab Architecture</h2>
+
+        <div class="architecture">
+Personal Microsoft Tenant
+│
+├── Azure Subscription
+│
+├── Azure DevOps Organization
+│   ├── Project
+│   ├── Git Repo
+│   ├── Pipelines
+│   └── Service Connections
+│
+└── Azure Resources
+    ├── Resource Group
+    ├── App Service
+    └── Storage Account
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Step 1 — Create Azure Free Account</h2>
+
+        <p>
+            Create your Azure Free Account:
+        </p>
+
+        <a href="https://azure.microsoft.com/free" target="_blank">
+            https://azure.microsoft.com/free
+        </a>
+    </div>
+
+    <div class="card">
+        <h2>Step 2 — Create Azure DevOps Organization</h2>
+
+        <p>
+            Open Azure DevOps:
+        </p>
+
+        <a href="https://dev.azure.com" target="_blank">
+            https://dev.azure.com
+        </a>
+
+        <ul>
+            <li>Sign in with Microsoft Account</li>
+            <li>Create New Organization</li>
+            <li>Example Name: santhosh-lab-devops</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Step 3 — Create Project</h2>
+
+        <ul>
+            <li>Project Name: learning-lab</li>
+            <li>Visibility: Private</li>
+            <li>Version Control: Git</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Step 4 — Install Tools</h2>
+
+        <ul>
+            <li>
+                VS Code:
+                <a href="https://code.visualstudio.com" target="_blank">
+                    https://code.visualstudio.com
+                </a>
+            </li>
+
+            <li>
+                Git:
+                <a href="https://git-scm.com" target="_blank">
+                    https://git-scm.com
+                </a>
+            </li>
+
+            <li>
+                Azure CLI:
+                <a href="https://learn.microsoft.com/cli/azure/install-azure-cli" target="_blank">
+                    Azure CLI Install Guide
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Step 5 — Create Sample App</h2>
+
+        <p>Create file:</p>
+
+        <pre><code>index.html</code></pre>
+
+        <p>Sample HTML:</p>
+
+        <pre><code>&lt;h1&gt;Hello from Azure DevOps CI/CD&lt;/h1&gt;</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Step 6 — Push Code to Azure Repos</h2>
+
+        <pre><code>git clone https://dev.azure.com/&lt;org&gt;/&lt;project&gt;/_git/&lt;repo&gt;
+
+git init
+git add .
+git commit -m "Initial commit"
+git push</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Step 7 — Create Resource Group</h2>
+
+        <pre><code>az login
+
+az group create \
+  --name rg-devops-lab \
+  --location "uae north"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Step 8 — Create App Service</h2>
+
+        <pre><code>az appservice plan create \
+  --name devops-plan \
+  --resource-group rg-devops-lab \
+  --sku B1 \
+  --is-linux
+
+az webapp create \
+  --resource-group rg-devops-lab \
+  --plan devops-plan \
+  --name your-unique-webapp \
+  --runtime "NODE:18-lts"</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Step 9 — Create Service Connection</h2>
+
+        <ul>
+            <li>Go to Project Settings</li>
+            <li>Open Service Connections</li>
+            <li>Create Azure Resource Manager Connection</li>
+            <li>Use Automatic Service Principal</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Step 10 — Create Pipeline</h2>
+
+        <p>Create file:</p>
+
+        <pre><code>azure-pipelines.yml</code></pre>
+
+        <p>Sample YAML Pipeline:</p>
+
+        <pre><code>trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: CopyFiles@2
+  inputs:
+    Contents: '**'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'drop'</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Step 11 — Deployment Task</h2>
+
+        <pre><code>- task: AzureWebApp@1
+  inputs:
+    azureSubscription: 'YOUR-SERVICE-CONNECTION'
+    appName: 'YOUR-WEBAPP'
+    package: '$(System.DefaultWorkingDirectory)/**/*.zip'</code></pre>
+    </div>
+
+    <div class="card">
+        <h2>Recommended Learning Path</h2>
+
+        <h3>Week 1</h3>
+        <ul>
+            <li>Azure DevOps UI</li>
+            <li>Git Basics</li>
+            <li>YAML Pipelines</li>
+        </ul>
+
+        <h3>Week 2</h3>
+        <ul>
+            <li>CI/CD Concepts</li>
+            <li>Variables</li>
+            <li>Service Connections</li>
+        </ul>
+
+        <h3>Week 3</h3>
+        <ul>
+            <li>Terraform</li>
+            <li>Bicep</li>
+            <li>Infrastructure Automation</li>
+        </ul>
+
+        <h3>Week 4</h3>
+        <ul>
+            <li>Docker</li>
+            <li>Kubernetes</li>
+            <li>AKS</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Useful Learning Links</h2>
+
+        <ul>
+            <li>
+                <a href="https://learn.microsoft.com/training/paths/evolve-your-devops-practices/" target="_blank">
+                    Microsoft Learn DevOps Path
+                </a>
+            </li>
+
+            <li>
+                <a href="https://azuredevopslabs.com" target="_blank">
+                    Azure DevOps Labs
+                </a>
+            </li>
+
+            <li>
+                <a href="https://learn.microsoft.com/azure/devops/pipelines/yaml-schema/" target="_blank">
+                    YAML Schema Reference
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>Azure DevOps Learning Lab | Personal Practice Environment</p>
+</div>
+
+</body>
+</html>
